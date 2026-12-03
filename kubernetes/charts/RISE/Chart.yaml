@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rise
+description: RISE .NET 10 application with PostgreSQL 17 and Mailpit
+type: application
+version: 0.1.0
+appVersion: "1.0"

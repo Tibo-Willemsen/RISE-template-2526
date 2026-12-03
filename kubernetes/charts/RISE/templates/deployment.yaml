@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: '{{ .Release.Name }}-dotnet'
+spec:
+  replicas: {{ .Values.dotnetApp.replicaCount }}
+  selector:
+    matchLabels:
+      app: '{{ .Release.Name }}-dotnet'
+  template:
+    metadata:
+      labels:
+        app: '{{ .Release.Name }}-dotnet'
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+      containers:
+        - name: dotnet-app
+          image: "{{ .Values.dotnetApp.image.repository }}:{{ .Values.dotnetApp.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.dotnetApp.service.targetPort }}
+          envFrom:
+            - secretRef:
+                name: '{{ .Release.Name }}-secret'

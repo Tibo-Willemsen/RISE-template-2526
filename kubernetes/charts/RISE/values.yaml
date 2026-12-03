@@ -1,0 +1,25 @@
+dotnetApp:
+  replicaCount: 3
+  image:
+    repository: tibowillemsen2/rise-server
+    tag: "1.0"
+  environment: Development
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 8080
+    nodePort: 30081
+
+database:
+  replicaCount: 2
+  image: postgres:17
+  name: RiseDb
+  user: postgres
+  password: SterkWachtwoord123!
+  storage: 2Gi
+
+mailpit:
+  image: axllent/mailpit:v1.21
+  smtpPort: 1025
+  webPort: 8025
+  webNodePort: 30025

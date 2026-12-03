@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: '{{ .Release.Name }}-mailpit'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: '{{ .Release.Name }}-mailpit'
+  template:
+    metadata:
+      labels:
+        app: '{{ .Release.Name }}-mailpit'
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+      containers:
+        - name: mailpit
+          image: {{ .Values.mailpit.image }}
+          ports:
+            - containerPort: {{ .Values.mailpit.smtpPort }}
+            - containerPort: {{ .Values.mailpit.webPort }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: '{{ .Release.Name }}-mailpit'
+spec:
+  type: NodePort
+  selector:
+    app: '{{ .Release.Name }}-mailpit'
+  ports:
+    - name: smtp
+      port: {{ .Values.mailpit.smtpPort }}
+      targetPort: {{ .Values.mailpit.smtpPort }}
+    - name: web
+      port: {{ .Values.mailpit.webPort }}
+      targetPort: {{ .Values.mailpit.webPort }}
+      nodePort: {{ .Values.mailpit.webNodePort }}
