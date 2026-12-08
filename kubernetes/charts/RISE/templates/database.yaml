@@ -14,7 +14,7 @@ kind: Deployment
 metadata:
   name: '{{ .Release.Name }}-db'
 spec:
-  replicas: 1
+  replicas: {{ .Values.database.replicaCount }}
   selector:
     matchLabels:
       app: '{{ .Release.Name }}-db'
