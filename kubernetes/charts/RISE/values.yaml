@@ -11,7 +11,7 @@ dotnetApp:
     nodePort: 30081
 
 database:
-  replicaCount: 2
+  replicaCount: 3
   image: postgres:17
   name: RiseDb
   user: postgres
